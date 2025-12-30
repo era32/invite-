@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELEGANCE — Эксклюзивная Коллекция</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --gold: #D4AF37;
+            --dark-bg: #0A0A0A;
+            --card-bg: #121212;
+            --text-gray: #A0A0A0;
+            --transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Видео фон стилі */
+        
+        .video-docker video {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+        }
+        /* Анимацияланған себет иконкасы */
+        
+        @keyframes cart-pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+                color: var(--gold);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .cart-bounce {
+            animation: cart-pulse 0.5s ease-in-out;
+        }
+        /* Тауар карточкасы */
+        
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+        
+        .product-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+        /* Ұшатын элемент */
+        
+        .fly-item {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: all 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+            box-shadow: 0 0 20px var(--gold);
+        }
+        /* Custom Scrollbar */
+        
+         ::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+        /* Мәтін градиенті */
+        
+        .gold-text {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="fixed top-0 w-full z-50 bg-black/50 backdrop-blur-xl border-b border-white/5 px-8 py-6">
+        <div class="max-w-[1600px] mx-auto flex justify-between items-center">
+            <div class="text-[10px] tracking-[0.4em] font-bold uppercase text-white/60">Paris / Milan / Almaty</div>
+
+            <h1 class="serif text-3xl italic tracking-widest gold-text">ELEGANCE</h1>
+
+            <div class="flex items-center gap-8">
+                <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-widest">
+                    <a href="#" class="hover:text-amber-500 transition">Коллекции</a>
+                    <a href="#" class="hover:text-amber-500 transition">Магазины</a>
+                </div>
+                <button onclick="toggleCart(true)" class="relative group" id="cartBtn">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span id="cartCount" class="absolute -top-2 -right-2 bg-amber-600 text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <div class="video-docker absolute top-0 left-0 w-full h-full overflow-hidden">
+            <video class="absolute z-0" autoplay muted loop playsinline>
+                <source src="https://backend.thomas-muenz.ru/upload/iblock/c64/6nok3m89vl6e11qdg12dv7kwo8i7wkcw.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="relative z-10 text-center space-y-6 px-4">
+            <span class="text-xs font-bold tracking-[0.5em] uppercase gold-text reveal">New Season 2025</span>
+            <h2 class="serif text-6xl md:text-8xl italic font-light reveal">Искусство <br> Комфорта</h2>
+            <p class="text-sm tracking-widest text-white/60 max-w-lg mx-auto reveal">Почувствуйте мягкость премиального кашемира в каждой детали.</p>
+            <button class="mt-8 px-12 py-4 bg-white text-black text-[10px] font-bold uppercase tracking-[0.3em] rounded-full hover:bg-amber-600 hover:text-white transition-all duration-500 reveal">
+                Смотреть каталог
+            </button>
+        </div>
+        <div class="absolute inset-0 bg-black/40 z-[5]"></div>
+    </section>
+
+    <main class="max-w-[1400px] mx-auto px-8 py-32">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+            <div class="reveal">
+                <h3 class="serif text-5xl italic mb-4">Наши Бестселлеры</h3>
+                <p class="text-xs text-zinc-500 tracking-[0.3em] uppercase italic">Качество, проверенное временем</p>
+            </div>
+            <div class="flex gap-4 reveal">
+                <button class="text-[10px] font-bold uppercase tracking-widest border-b border-amber-600 pb-1">Все товары</button>
+                <button class="text-[10px] font-bold uppercase tracking-widest text-zinc-600 hover:text-white transition">Свитера</button>
+                <button class="text-[10px] font-bold uppercase tracking-widest text-zinc-600 hover:text-white transition">Кардиганы</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10" id="productGrid">
+        </div>
+    </main>
+
+    <div id="cartOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] opacity-0 pointer-events-none transition-opacity duration-500" onclick="toggleCart(false)"></div>
+    <aside id="cartDrawer" class="fixed right-0 top-0 h-full w-full max-w-md bg-[#0f0f0f] z-[101] translate-x-full transition-transform duration-700 p-10 flex flex-col border-l border-white/5">
+        <div class="flex justify-between items-center mb-12">
+            <h2 class="serif text-3xl italic gold-text">Ваша корзина</h2>
+            <button onclick="toggleCart(false)" class="text-xs uppercase tracking-widest opacity-50 hover:opacity-100">Закрыть</button>
+        </div>
+        <div id="cartList" class="flex-grow overflow-y-auto space-y-8 pr-4">
+        </div>
+        <div class="pt-10 border-t border-white/10 space-y-6">
+            <div class="flex justify-between items-end">
+                <span class="text-[10px] font-bold uppercase text-zinc-500">Итоговая сумма</span>
+                <span id="totalPrice" class="serif text-3xl tracking-tighter italic">0 ₸</span>
+            </div>
+            <button class="w-full py-5 bg-white text-black text-[10px] font-bold uppercase tracking-[0.3em] rounded-xl hover:bg-amber-600 hover:text-white transition-colors">Оформить заказ</button>
+        </div>
+    </aside>
+
+    <script>
+        const products = [{
+            id: 1,
+            name: "Черный Кашемир",
+            price: 95000,
+            img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=600"
+        }, {
+            id: 2,
+            name: "Бежевый Оверсайз",
+            price: 68000,
+            img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=600"
+        }, {
+            id: 3,
+            name: "Свитер 'Меланж'",
+            price: 110000,
+            img: "https://images.unsplash.com/photo-1576185055363-6d7c88000919?q=80&w=600"
+        }, {
+            id: 4,
+            name: "Кардиган Кокон",
+            price: 82000,
+            img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=600"
+        }];
+
+        let cart = [];
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = products.map(p => `
+                <div class="product-card p-4 rounded-[30px] group reveal">
+                    <div class="relative aspect-[3/4] overflow-hidden rounded-[24px] mb-6">
+                        <img src="${p.img}" class="product-img w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <button onclick="addToCart(event, ${p.id})" class="absolute bottom-6 left-1/2 -translate-x-1/2 w-[80%] py-4 bg-white/90 backdrop-blur text-black text-[9px] font-bold uppercase tracking-widest rounded-full opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 hover:bg-amber-600 hover:text-white">
+                            В корзину
+                        </button>
+                    </div>
+                    <div class="px-2 flex justify-between items-start">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-widest mb-1">${p.name}</h4>
+                            <p class="text-[10px] text-zinc-500 uppercase tracking-tighter font-medium italic">Premium Collection</p>
+                        </div>
+                        <p class="serif text-lg italic text-amber-500">${p.price.toLocaleString()} ₸</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Запуск анимации появления
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) e.target.classList.add('opacity-100', 'translate-y-0');
+                });
+            });
+            document.querySelectorAll('.reveal').forEach(el => {
+                el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-1000');
+                observer.observe(el);
+            });
+        }
+
+        function addToCart(e, id) {
+            const p = products.find(i => i.id === id);
+            const img = e.target.closest('.product-card').querySelector('img');
+
+            // Анимация полета
+            const clone = img.cloneNode(true);
+            const rect = img.getBoundingClientRect();
+            const cartPos = document.getElementById('cartBtn').getBoundingClientRect();
+
+            clone.className = 'fly-item';
+            clone.style.width = rect.width + 'px';
+            clone.style.height = rect.height + 'px';
+            clone.style.top = rect.top + 'px';
+            clone.style.left = rect.left + 'px';
+            document.body.appendChild(clone);
+
+            setTimeout(() => {
+                clone.style.width = '20px';
+                clone.style.height = '20px';
+                clone.style.top = cartPos.top + 'px';
+                clone.style.left = cartPos.left + 'px';
+                clone.style.opacity = '0';
+            }, 50);
+
+            setTimeout(() => {
+                clone.remove();
+                const item = cart.find(i => i.id === id);
+                item ? item.q++ : cart.push({...p,
+                    q: 1
+                });
+                updateUI();
+                document.getElementById('cartBtn').classList.add('cart-bounce');
+                setTimeout(() => document.getElementById('cartBtn').classList.remove('cart-bounce'), 500);
+            }, 850);
+        }
+
+        function toggleCart(show) {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            drawer.style.transform = show ? 'translateX(0)' : 'translateX(100%)';
+            overlay.style.opacity = show ? '1' : '0';
+            overlay.style.pointerEvents = show ? 'all' : 'none';
+        }
+
+        function updateUI() {
+            const list = document.getElementById('cartList');
+            const total = cart.reduce((s, i) => s + (i.price * i.q), 0);
+            document.getElementById('cartCount').innerText = cart.reduce((s, i) => s + i.q, 0);
+            document.getElementById('totalPrice').innerText = total.toLocaleString() + ' ₸';
+
+            list.innerHTML = cart.map(i => `
+                <div class="flex gap-6 items-center animate-in fade-in slide-in-from-right-5 duration-500">
+                    <img src="${i.img}" class="w-16 h-20 object-cover rounded-xl">
+                    <div class="flex-grow">
+                        <h5 class="text-[10px] font-bold uppercase mb-1">${i.name}</h5>
+                        <p class="serif text-amber-500 italic">${i.price.toLocaleString()} ₸</p>
+                        <p class="text-[9px] text-zinc-500 mt-1 uppercase">Кол-во: ${i.q}</p>
+                    </div>
+                    <button onclick="remove(${i.id})" class="text-[10px] opacity-30 hover:opacity-100 hover:text-red-500">Удалить</button>
+                </div>
+            `).join('');
+        }
+
+        function remove(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateUI();
+        }
+
+        renderProducts();
+    </script>
+</body>
+
+</html>
